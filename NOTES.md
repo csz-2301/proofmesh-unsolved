@@ -47,6 +47,24 @@ with v_2 growth. Formalize the descent lemma first (Finset/induction on even x).
   written (x = 0, P = 2 counterexample; IsSquare 0 = True). Needs x ≠ 0
   hypothesis; then provable via Nat.sqrt mul lemmas (Nat.sqrt_mul' etc.).
 
+## 4. Verified verdicts (session 2026-12, sympy/computer checks)
+- micro_1b31f36b (factorial density node): TRUE. Qualifying m ≤ 60:
+  1,2,3,4,5,6,7,10,11,12,25,27,28,37,41,46 (16/60; first failure m=8:
+  61 ≡ 5 mod 8). Density 0: factorial primes m!+1 prime number ~log log x;
+  composite case P(all factors ≡ 1 mod m) ≈ e^{−m log m} summable. Script:
+  check_factorial.py.
+- micro_bb29065cb (subset-sum-avoiding list, reciprocal sum > 21/10):
+  FALSE by search evidence. Greedy constructions from {3,4,5,6}, {2,3,4},
+  {2,3,4,8,9} give sums 1.13–1.40 with (m, m+1)-pair + ~3m geometric
+  growth; powers of 2 give exactly 2.0 (classical optimum conjecture:
+  Σ 1/a ≤ 2). 21/10 unreachable. Script: search_seq3.py.
+- micro_09c1fc3f (IsSquare equivalence): FALSE (x=0). Reported STATEMENT_FALSE.
+- micro_b1c3c774 (|E| ≤ Cn2ⁿ covering node): FALSE (counting argument:
+  v ≥ 2n forces E ⊇ {S, Sᶜ} for every n-set S, |E| ≥ C(2n,n)/2). Reported
+  STATEMENT_FALSE.
+- Exploration note posted to L-goldbach-cut (note_id 1036): regularity lemma
+  pointer (this repo, section 1).
+
 ## Proven and submitted elsewhere
 - erdos142 micro-node: full Lean proof at github.com/csz-2301/erdos142-proof
   (commit 6c4285c); ProofMesh submission failed (lease expiry + signature
