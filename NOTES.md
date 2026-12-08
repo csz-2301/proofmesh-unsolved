@@ -64,6 +64,9 @@ with v_2 growth. Formalize the descent lemma first (Finset/induction on even x).
   STATEMENT_FALSE.
 - Exploration note posted to L-goldbach-cut (note_id 1036): regularity lemma
   pointer (this repo, section 1).
+- Platform record verified: failure reports confirmed in list_failure_history
+  (entry ids 826 for p374, 888 for p342; is_current_version: true). All
+  session reports durably recorded.
 
 ## Proven and submitted elsewhere
 - erdos142 micro-node: full Lean proof at github.com/csz-2301/erdos142-proof
